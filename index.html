@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hammeçonnage ou Légitime ?</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Roboto:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: linear-gradient(120deg, #6a11cb 0%, #2575fc 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px;
+      color: white;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 700px;
+      text-align: center;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.4rem;
+    }
+
+    header h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 2.3rem;
+      text-shadow: 0 3px 6px rgba(0,0,0,0.25);
+      letter-spacing: -0.8px;
+    }
+
+    .score-badge {
+      background: white;
+      color: #22c55e;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 1.3rem;
+      padding: 0.5rem 1rem;
+      border-radius: 16px;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.2);
+    }
+
+    header p {
+      font-size: 1.15rem;
+      font-weight: 500;
+      opacity: 0.95;
+      margin-top: 0.6rem;
+    }
+
+    .question-card {
+      background: white;
+      color: #222;
+      border-radius: 26px;
+      padding: 2.6rem 2rem;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+      margin-bottom: 2.2rem;
+    }
+
+    .question-text {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 1.65rem;
+      line-height: 1.4;
+      margin-bottom: 2.8rem;
+      color: #1a1a1a;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 32px;
+      justify-content: center;
+      min-height: 110px;
+      align-items: flex-end;
+    }
+
+    .btn {
+      max-width: 280px;
+      min-height: 120px;
+      padding: 22px 18px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 1.6rem;
+      border: none;
+      border-radius: 22px;
+      cursor: pointer;
+      transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .btn-hammeconnage {
+      background: linear-gradient(to bottom, #ff4545, #d32f2f);
+      color: white;
+    }
+
+    .btn-legitime {
+      background: linear-gradient(to bottom, #4caf50, #2e7d32);
+      color: white;
+    }
+
+    .btn:hover {
+      transform: translateY(-8px) scale(1.05);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+    }
+
+    .btn:disabled {
+      cursor: not-allowed;
+      transform: none;
+      opacity: 0.85;
+    }
+
+    .btn.correct {
+      box-shadow: 0 0 0 4px white, 0 0 40px currentColor !important;
+      transform: scale(1.12) !important;
+    }
+
+    .btn.incorrect {
+      animation: shake 0.6s ease-in-out;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0) scale(1.05); }
+      20% { transform: translateX(-12px) scale(1.05); }
+      40% { transform: translateX(12px) scale(1.05); }
+      60% { transform: translateX(-10px) scale(1.05); }
+      80% { transform: translateX(10px) scale(1.05); }
+    }
+
+    .feedback {
+      min-height: 42px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 1.3rem;
+      margin-top: 2rem;
+      padding: 0.7rem;
+      border-radius: 16px;
+    }
+
+    .feedback.correct {
+      color: #2e7d32;
+      background: rgba(76, 175, 80, 0.25);
+    }
+
+    .feedback.incorrect {
+      color: #c62828;
+      background: rgba(244, 67, 54, 0.25);
+    }
+
+    .loader {
+      display: none;
+      width: 60px;
+      height: 60px;
+      border: 6px solid rgba(33, 150, 243, 0.3);
+      border-top: 6px solid #2196f3;
+      border-radius: 50%;
+      margin: 2rem auto;
+      animation: spin 1.2s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .end-screen {
+      background: white;
+      color: #222;
+      border-radius: 26px;
+      padding: 3rem 2.2rem;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+      margin-bottom: 2.2rem;
+    }
+
+    .end-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 2.2rem;
+      margin-bottom: 1.6rem;
+      color: #1a1a1a;
+    }
+
+    .final-score {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 3.2rem;
+      color: #22c55e;
+      margin: 1.4rem 0;
+      text-shadow: 0 2px 6px rgba(34, 197, 94, 0.2);
+    }
+
+    .end-message {
+      font-family: 'Roboto', sans-serif;
+      font-size: 1.3rem;
+      color: #475569;
+      margin-bottom: 2rem;
+      line-height: 1.5;
+    }
+
+    .btn-restart {
+      background: linear-gradient(to bottom, #2196f3, #0d47a1);
+      color: white;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 1.2rem;
+      padding: 14px 30px;
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.25);
+    }
+
+    .btn-restart:hover {
+      background: linear-gradient(to bottom, #1e88e5, #0b3d8f);
+      transform: scale(1.04);
+    }
+
+    footer {
+      margin-top: 2rem;
+      font-size: 0.95rem;
+      opacity: 0.9;
+      font-weight: 500;
+    }
+
+    @media (max-width: 660px) {
+      header {
+        flex-direction: column;
+        gap: 10px;
+        align-items: center;
+      }
+      .score-badge {
+        font-size: 1.15rem;
+        padding: 0.4rem 0.9rem;
+      }
+      .buttons {
+        flex-direction: column;
+        align-items: center;
+        gap: 28px;
+        min-height: auto;
+      }
+      .btn {
+        max-width: 300px;
+        width: 100%;
+        min-height: 110px;
+        font-size: 1.5rem;
+        padding: 20px 16px;
+      }
+      header h1 { font-size: 2.1rem; }
+      .question-text { font-size: 1.5rem; margin-bottom: 2.4rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>HAMMEÇONNAGE<br>OU LÉGITIME ?</h1>
+      <div class="score-badge" id="scoreBadge">0 / 0</div>
+    </header>
+
+    <main>
+      <div id="game-area">
+        <div class="question-card" id="questionCard">
+          <div class="question-text" id="questionText">Chargement...</div>
+          <div class="buttons" id="buttons">
+            <button class="btn btn-hammeconnage" id="btn-hammeconnage">Hammeçonnage</button>
+            <button class="btn btn-legitime" id="btn-legitime">Légitime</button>
+          </div>
+          <div class="feedback" id="feedback"></div>
+          <div class="loader" id="loader"></div>
+        </div>
+      </div>
+
+      <div id="end-screen" class="end-screen" style="display: none;">
+        <div class="end-title">Quiz terminé !</div>
+        <div class="final-score" id="finalScore">0 / 0</div>
+        <div class="end-message" id="endMessage">Bravo ! Vous êtes un expert en cybersécurité !</div>
+        <button class="btn-restart" id="restartBtn">Rejouer le quiz</button>
+      </div>
+    </main>
+
+    <footer>
+      🔒 Quiz sécurisé • Aucune donnée enregistrée
+    </footer>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+      { text: "Un e-mail : 'Votre compte sera supprimé dans 1h ! Cliquez ici.'", correct: false },
+      { text: "Un message de votre prof via Moodle ou l’ENT officiel.", correct: true },
+      { text: "Un SMS inconnu : 'Vous avez gagné un iPhone !'", correct: false },
+      { text: "Un site bancaire avec https:// et logo officiel.", correct: true },
+      { text: "Un lien raccourci envoyé par un inconnu sur Instagram.", correct: false },
+      { text: "Une notification système : 'Mise à jour disponible'.", correct: true },
+      { text: "Un e-mail avec une faute d’orthographe et une urgence.", correct: false }
+    ];
+
+    let current = 0;
+    let score = 0;
+
+    function updateScore() {
+      document.getElementById("scoreBadge").textContent = `${score} / ${QUESTIONS.length}`;
+    }
+
+    function loadQuestion() {
+      const q = QUESTIONS[current];
+      document.getElementById("questionText").textContent = q.text;
+
+      const btnH = document.getElementById("btn-hammeconnage");
+      const btnL = document.getElementById("btn-legitime");
+      const feedback = document.getElementById("feedback");
+
+      btnH.disabled = false;
+      btnL.disabled = false;
+      btnH.className = "btn btn-hammeconnage";
+      btnL.className = "btn btn-legitime";
+      feedback.textContent = "";
+      feedback.className = "feedback";
+    }
+
+    function showEndScreen() {
+      document.getElementById("game-area").style.display = "none";
+      document.getElementById("end-screen").style.display = "block";
+      document.getElementById("scoreBadge").style.display = "none";
+
+      const finalScoreEl = document.getElementById("finalScore");
+      finalScoreEl.textContent = `${score} / ${QUESTIONS.length}`;
+
+      const endMessageEl = document.getElementById("endMessage");
+      const percentage = Math.round((score / QUESTIONS.length) * 100);
+
+      if (percentage === 100) {
+        endMessageEl.textContent = "🎉 Parfait ! Vous êtes un expert en cybersécurité !";
+      } else if (percentage >= 70) {
+        endMessageEl.textContent = "👍 Très bien ! Vous connaissez bien le hammeçonnage.";
+      } else if (percentage >= 50) {
+        endMessageEl.textContent = "😊 Pas mal ! Vous avez encore quelques réflexes à prendre.";
+      } else {
+        endMessageEl.textContent = "📚 Révisez les règles de sécurité, vous progresserez vite !";
+      }
+    }
+
+    function checkAnswer(isLegitime) {
+      const q = QUESTIONS[current];
+      const isCorrect = (isLegitime === q.correct);
+
+      const btnH = document.getElementById("btn-hammeconnage");
+      const btnL = document.getElementById("btn-legitime");
+      const feedback = document.getElementById("feedback");
+
+      btnH.disabled = true;
+      btnL.disabled = true;
+
+      if (q.correct) {
+        btnL.classList.add("correct");
+        if (isLegitime) score++;
+      } else {
+        btnH.classList.add("correct");
+        if (!isLegitime) score++;
+      }
+
+      if (!isCorrect) {
+        if (isLegitime) {
+          btnL.classList.add("incorrect");
+        } else {
+          btnH.classList.add("incorrect");
+        }
+      }
+
+      if (isCorrect) {
+        feedback.textContent = q.correct 
+          ? "✅ LÉGITIME ! Bien vu !" 
+          : "✅ HAMMEÇONNAGE ! Bravo !";
+        feedback.classList.add("correct");
+      } else {
+        const correctAnswer = q.correct ? "LÉGITIME" : "HAMMEÇONNAGE";
+        feedback.textContent = `❌ Non, c’était : ${correctAnswer}`;
+        feedback.classList.add("incorrect");
+      }
+
+      updateScore();
+
+      // ✅ CACHER LES BOUTONS ET AFFICHER LE LOADER
+      document.getElementById("buttons").style.display = "none";
+      document.getElementById("loader").style.display = "block";
+
+      // ✅ 7 secondes avant de passer à la question suivante
+      setTimeout(() => {
+        document.getElementById("loader").style.display = "none";
+        document.getElementById("buttons").style.display = "flex"; // ✅ RÉAFFICHER LES BOUTONS
+
+        current++;
+        if (current === QUESTIONS.length) {
+          showEndScreen();
+        } else {
+          loadQuestion();
+        }
+      }, 7000); // 7 secondes
+    }
+
+    function restartQuiz() {
+      document.getElementById("game-area").style.display = "block";
+      document.getElementById("end-screen").style.display = "none";
+      document.getElementById("scoreBadge").style.display = "block";
+      current = 0;
+      score = 0;
+      updateScore();
+      loadQuestion();
+    }
+
+    document.getElementById("btn-hammeconnage").addEventListener("click", () => checkAnswer(false));
+    document.getElementById("btn-legitime").addEventListener("click", () => checkAnswer(true));
+    document.getElementById("restartBtn").addEventListener("click", restartQuiz);
+
+    updateScore();
+    loadQuestion();
+  </script>
+</body>
+</html>
