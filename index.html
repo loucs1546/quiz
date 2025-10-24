@@ -305,13 +305,16 @@
 
   <script>
     const QUESTIONS = [
-      { text: "Un e-mail : 'Votre compte sera supprimé dans 1h ! Cliquez ici.'", correct: false },
-      { text: "Un message de votre prof via Moodle ou l’ENT officiel.", correct: true },
-      { text: "Un SMS inconnu : 'Vous avez gagné un iPhone !'", correct: false },
-      { text: "Un site bancaire avec https:// et logo officiel.", correct: true },
-      { text: "Un lien raccourci envoyé par un inconnu sur Instagram.", correct: false },
-      { text: "Une notification système : 'Mise à jour disponible'.", correct: true },
-      { text: "Un e-mail avec une faute d’orthographe et une urgence.", correct: false }
+      { text: "Votre compte va être suspendu ", correct: false },
+      { text: "Coucou c'est Maman ", correct: false },
+      { text: "Assurance maladie ", correct: false },
+      { text: "Timbre électronique ", correct: true },
+      { text: "Vous avez gagné un smartphone ", correct: false },
+      { text: "Voulez-vous gagner 80€ ", correct: true },
+      { text: "Decathlon, vous avez gagné ", correct: false },
+      { text: "Livraison colis UPS ", correct: true },
+      { text: "Quelqu'un connait votre mot de passe ", correct: false },
+      { text: "Compte Netflix suspendu  ", correct: false }
     ];
 
     let current = 0;
@@ -414,7 +417,7 @@
         } else {
           loadQuestion();
         }
-      }, 7000); // 7 secondes
+      }, 3000); // 3 secondes
     }
 
     function restartQuiz() {
