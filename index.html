@@ -2,14 +2,19 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Hammeçonnage ou Légitime ?</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>Hameçonnage ou Légitime ?</title>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Roboto:wght@500;700&display=swap" rel="stylesheet">
   <style>
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      overflow: hidden; /* ✅ Bloque tout scroll (haut/bas/gauche/droite) */
     }
 
     body {
@@ -21,7 +26,6 @@
       align-items: center;
       padding: 12px;
       color: white;
-      overflow-x: hidden; /* Empêche le scroll horizontal */
     }
 
     .container {
@@ -60,7 +64,7 @@
       background: white;
       color: #222;
       border-radius: 22px;
-      padding: 1.8rem 1.4rem; /* Réduit pour être moins imposant */
+      padding: 1.8rem 1.4rem;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
       margin-bottom: 1.6rem;
     }
@@ -103,7 +107,7 @@
       max-width: 260px;
     }
 
-    .btn-hammeconnage {
+    .btn-hameconnage {
       background: linear-gradient(to bottom, #ff4545, #d32f2f);
       color: white;
     }
@@ -218,7 +222,6 @@
       font-weight: 500;
     }
 
-    /* ✅ Sur mobile : boutons l’un en dessous de l’autre */
     @media (max-width: 660px) {
       header {
         flex-direction: column;
@@ -255,7 +258,7 @@
         <div class="question-card" id="questionCard">
           <div class="question-text" id="questionText">Chargement...</div>
           <div class="buttons" id="buttons">
-            <button class="btn btn-hammeconnage" id="btn-hammeconnage">Hameçonnage</button>
+            <button class="btn btn-hameconnage" id="btn-hameconnage">Hameçonnage</button>
             <button class="btn btn-legitime" id="btn-legitime">Légitime</button>
           </div>
           <div class="feedback" id="feedback"></div>
@@ -296,13 +299,13 @@
       const q = QUESTIONS[current];
       document.getElementById("questionText").textContent = q.text;
 
-      const btnH = document.getElementById("btn-hammeconnage");
+      const btnH = document.getElementById("btn-hameconnage");
       const btnL = document.getElementById("btn-legitime");
       const feedback = document.getElementById("feedback");
 
       btnH.disabled = false;
       btnL.disabled = false;
-      btnH.className = "btn btn-hammeconnage";
+      btnH.className = "btn btn-hameconnage";
       btnL.className = "btn btn-legitime";
       feedback.textContent = "";
       feedback.className = "feedback";
@@ -322,7 +325,7 @@
       if (percentage === 100) {
         endMessageEl.textContent = "🎉 Parfait ! Vous êtes un expert en cybersécurité !";
       } else if (percentage >= 70) {
-        endMessageEl.textContent = "👍 Très bien ! Vous connaissez bien le hammeçonnage.";
+        endMessageEl.textContent = "👍 Très bien ! Vous connaissez bien le hameçonnage.";
       } else if (percentage >= 50) {
         endMessageEl.textContent = "😊 Pas mal ! Vous avez encore quelques réflexes à prendre.";
       } else {
@@ -334,7 +337,7 @@
       const q = QUESTIONS[current];
       const isCorrect = (isLegitime === q.correct);
 
-      const btnH = document.getElementById("btn-hammeconnage");
+      const btnH = document.getElementById("btn-hameconnage");
       const btnL = document.getElementById("btn-legitime");
       const feedback = document.getElementById("feedback");
 
@@ -386,7 +389,7 @@
       }, 3000);
     }
 
-    document.getElementById("btn-hammeconnage").addEventListener("click", () => checkAnswer(false));
+    document.getElementById("btn-hameconnage").addEventListener("click", () => checkAnswer(false));
     document.getElementById("btn-legitime").addEventListener("click", () => checkAnswer(true));
 
     updateScore();
