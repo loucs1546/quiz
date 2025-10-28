@@ -250,7 +250,7 @@
   <div class="container">
     <header>
       <h1>HAMEÇONNAGE<br>OU LÉGITIME ?</h1>
-      <div class="score-badge" id="scoreBadge">0 / 0</div>
+      <div class="score-badge" id="scoreBadge">Score 0 / 0</div>
     </header>
 
     <main>
@@ -292,7 +292,7 @@
     let score = 0;
 
     function updateScore() {
-      document.getElementById("scoreBadge").textContent = `${score} / ${QUESTIONS.length}`;
+      document.getElementById("scoreBadge").textContent = `Score ${score} / ${QUESTIONS.length}`;
     }
 
     function loadQuestion() {
@@ -323,13 +323,13 @@
       const percentage = Math.round((score / QUESTIONS.length) * 100);
 
       if (percentage === 100) {
-        endMessageEl.textContent = "🎉 Parfait ! Vous êtes un expert en cybersécurité !";
-      } else if (percentage >= 70) {
-        endMessageEl.textContent = "👍 Très bien ! Vous connaissez bien le hameçonnage.";
-      } else if (percentage >= 50) {
-        endMessageEl.textContent = "😊 Pas mal ! Vous avez encore quelques réflexes à prendre.";
+        endMessageEl.textContent = " 🏆 Parfait ! Tu es un véritable expert en cybersécurité";
+      } else if (percentage > 70) {
+        endMessageEl.textContent = " 😁 Bravo tu as su déjouer presque tous les pièges";
+      } else if (percentage >= 60) {
+        endMessageEl.textContent = " 😉 Pas mal, tu t'en es bien sorti";
       } else {
-        endMessageEl.textContent = "📚 Révisez les règles de sécurité, vous progresserez vite !";
+        endMessageEl.textContent = "🫤 Attention, il faut rester vigilant";
       }
     }
 
